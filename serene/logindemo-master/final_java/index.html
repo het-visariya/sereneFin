@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SereneFin — Financial Services</title>
+  <meta name="description" content="SereneFin offers wealth management, investment planning, and insurance with a calm, client-first approach." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Skip link -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SereneFin home">
+
+        <!-- Logo SVG -->
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0%" stop-color="var(--accent-500)"/>
+              <stop offset="100%" stop-color="var(--accent-300)"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#g1)" opacity="0.15"/>
+          <path d="M18 40c8 0 12-16 20-16 4 0 6 3 8 7" fill="none" stroke="url(#g1)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="46" cy="31" r="3" fill="url(#g1)"/>
+        </svg>
+        <span class="brand-text">SereneFin</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <ul class="nav-list" id="navMenu">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#features">Why Us</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact" class="btn btn--sm btn--primary">Get Started</a></li>
+          <li>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+              <!-- Sun / moon -->
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/>
+                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+              </svg>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Calm Wealth. Clear Path.</p>
+          <h1 class="hero-title">Financial clarity that feels <span class="highlight">serene</span>.</h1>
+          <p class="hero-sub">Plan, grow, and protect your wealth with advisors and tools designed to reduce noise and boost confidence.</p>
+          <div class="cta">
+            <a href="#contact" class="btn btn--primary btn--lg">Book a Free Consultation</a>
+            <a href="#services" class="btn btn--ghost btn--lg">Explore Services</a>
+          </div>
+          <div class="trust">
+            <div class="trust-item">
+              <strong>₹2,500cr+</strong><span>assets guided</span>
+            </div>
+            <div class="trust-item">
+              <strong>12,000+</strong><span>clients served</span>
+            </div>
+            <div class="trust-item">
+              <strong>98.4%</strong><span>client satisfaction</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="card kpi" data-reveal>
+            <div class="kpi-top">
+              <span>Portfolio Health</span>
+              <span class="pill pill--good">Stable</span>
+            </div>
+            <div class="kpi-graph">
+              <!-- Simple sparkline-like SVG -->
+              <svg viewBox="0 0 200 64" preserveAspectRatio="none">
+                <polyline fill="none" stroke="var(--accent-400)" stroke-width="3"
+                  points="0,50 20,45 40,48 60,35 80,38 100,22 120,25 140,18 160,24 180,14 200,20"/>
+              </svg>
+            </div>
+            <div class="kpi-bottom">
+              <span>YTD +9.4%</span>
+              <span class="muted">Balanced Strategy</span>
+            </div>
+          </div>
+          <div class="floating-badge" data-reveal>
+            <svg viewBox="0 0 24 24" class="icon"><path d="M3 12s4-8 9-8 9 8 9 8-4 8-9 8-9-8-9-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+            SEBI-Registered Advisors
+          </div>
+        </div>
+      </div>
+      <div class="hero-bg" aria-hidden="true"></div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <p class="section-sub">End-to-end financial guidance tailored to your life stage.</p>
+        <div class="grid">
+          <article class="card service" data-reveal>
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" class="icon"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M8 14h4"/></svg>
+            </div>
+            <h3>Wealth Management</h3>
+            <p>Goal-based portfolios with rebalancing and smart tax optimization.</p>
+            <ul class="list">
+              <li>Index & smart-beta mix</li>
+              <li>Risk profiling & IPS</li>
+              <li>Quarterly reviews</li>
+            </ul>
+          </article>
+          <article class="card service" data-reveal>
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" class="icon"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="6"/></svg>
+            </div>
+            <h3>Retirement Planning</h3>
+            <p>Map income, inflation, and longevity into a simple glide path.</p>
+            <ul class="list">
+              <li>SWP & annuity mix</li>
+              <li>NPS optimization</li>
+              <li>Cash flow modeling</li>
+            </ul>
+          </article>
+          <article class="card service" data-reveal>
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" class="icon"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/></svg>
+            </div>
+            <h3>Insurance Advisory</h3>
+            <p>Right-sized term, health, and critical illness cover—no upsell.</p>
+            <ul class="list">
+              <li>Gap analysis</li>
+              <li>Claims support</li>
+              <li>Premium benchmarking</li>
+            </ul>
+          </article>
+          <article class="card service" data-reveal>
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" class="icon"><path d="M4 4h16v8H4z"/><path d="M2 20h20"/><path d="M8 12v8M16 12v8"/></svg>
+            </div>
+            <h3>Tax & Compliance</h3>
+            <p>Save time and taxes with proactive planning and filings.</p>
+            <ul class="list">
+              <li>ITR & GST support</li>
+              <li>Capital gains planning</li>
+              <li>ESOP/RSU handling</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section alt" id="features">
+      <div class="container features">
+        <div class="features-copy">
+          <h2 class="section-title">Why choose SereneFin?</h2>
+          <p class="section-sub">Human expertise, enhanced by calm, transparent tech.</p>
+          <ul class="checks">
+            <li>Fiduciary standard & transparent fees</li>
+            <li>Bank-grade security with 2FA</li>
+            <li>Real-time dashboard & goal tracking</li>
+            <li>Dedicated advisor & quarterly strategy calls</li>
+          </ul>
+          <div class="badges">
+            <span class="pill">ISO 27001</span>
+            <span class="pill">SEBI Registered</span>
+            <span class="pill">AES-256</span>
+          </div>
+        </div>
+        <div class="features-panel card" data-reveal>
+          <h3>Client Dashboard Preview</h3>
+          <ul class="panel-list">
+            <li><span>Goals funded</span><strong>72%</strong></li>
+            <li><span>Emergency fund</span><strong>8 months</strong></li>
+            <li><span>Risk score</span><strong>Moderate</strong></li>
+            <li><span>Tax saved (YTD)</span><strong>₹78,400</strong></li>
+          </ul>
+          <button class="btn btn--primary btn--block" data-open-demo>Open Interactive Demo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats / Social proof -->
+    <section class="section">
+      <div class="container stats">
+        <div class="stat card" data-reveal>
+          <strong>15+ yrs</strong><span>average advisor experience</span>
+        </div>
+        <div class="stat card" data-reveal>
+          <strong>4.8/5</strong><span>average client rating</span>
+        </div>
+        <div class="stat card" data-reveal>
+          <strong>30 mins</strong><span>to your first plan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <h2 class="section-title">Simple, transparent pricing</h2>
+        <p class="section-sub">No hidden fees. Cancel anytime.</p>
+        <div class="grid pricing">
+          <article class="card price" data-reveal>
+            <h3 class="plan">Essentials</h3>
+            <p class="tagline">For starters and side-hustlers</p>
+            <div class="amount"><span>₹</span>999<span>/mo</span></div>
+            <ul class="list">
+              <li>Goal planner & dashboard</li>
+              <li>Email support</li>
+              <li>Annual review</li>
+            </ul>
+            <a href="#contact" class="btn btn--primary btn--block">Choose Essentials</a>
+          </article>
+
+          <article class="card price featured" data-reveal>
+            <div class="badge">Most Popular</div>
+            <h3 class="plan">Plus</h3>
+            <p class="tagline">Best for growing families</p>
+            <div class="amount"><span>₹</span>2,499<span>/mo</span></div>
+            <ul class="list">
+              <li>Advisor access (chat & calls)</li>
+              <li>Tax planning & filings</li>
+              <li>Insurance review</li>
+              <li>Quarterly rebalance</li>
+            </ul>
+            <a href="#contact" class="btn btn--primary btn--block">Choose Plus</a>
+          </article>
+
+          <article class="card price" data-reveal>
+            <h3 class="plan">Private</h3>
+            <p class="tagline">HNI & complex cases</p>
+            <div class="amount"><span>₹</span>Custom</div>
+            <ul class="list">
+              <li>Dedicated CIO & advisor</li>
+              <li>Estate & legacy planning</li>
+              <li>Family office services</li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block">Talk to Sales</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section alt">
+      <div class="container testimonials">
+        <article class="card quote" data-reveal>
+          <p>“Switching to SereneFin reduced the anxiety around money decisions—we finally have a plan.”</p>
+          <div class="person">
+            <div class="avatar" aria-hidden="true">AS</div>
+            <div><strong>Ananya S.</strong><span>Mumbai</span></div>
+          </div>
+        </article>
+        <article class="card quote" data-reveal>
+          <p>“Clear, unbiased advice and a dashboard I actually enjoy using.”</p>
+          <div class="person">
+            <div class="avatar" aria-hidden="true">RK</div>
+            <div><strong>Rohit K.</strong><span>Pune</span></div>
+          </div>
+        </article>
+        <article class="card quote" data-reveal>
+          <p>“Tax season went from chaos to calm.”</p>
+          <div class="person">
+            <div class="avatar" aria-hidden="true">NV</div>
+            <div><strong>Nisha V.</strong><span>Bengaluru</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <h2 class="section-title">Frequently asked questions</h2>
+        <div class="accordion">
+          <details class="card" data-accordion>
+            <summary>Are you SEBI registered?</summary>
+            <p>Yes. We operate under SEBI RIA guidelines with fiduciary duty to clients.</p>
+          </details>
+          <details class="card" data-accordion>
+            <summary>Do you have hidden fees or lock-ins?</summary>
+            <p>No lock-ins, no hidden fees. You can cancel anytime from your dashboard.</p>
+          </details>
+          <details class="card" data-accordion>
+            <summary>How do you keep my data secure?</summary>
+            <p>We use encryption at rest (AES-256), in transit (TLS 1.3), and enforce 2FA.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section alt" id="contact">
+      <div class="container contact">
+        <div class="contact-copy">
+          <h2 class="section-title">Start your serene journey</h2>
+          <p class="section-sub">Tell us a bit about you. An advisor will reach out within one business day.</p>
+          <ul class="checks">
+            <li>No spam. Ever.</li>
+            <li>Free 30-minute consultation</li>
+            <li>Personalized action plan</li>
+          </ul>
+        </div>
+        <form class="card form" id="leadForm" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91 9XXXXXXXXX" pattern="^[0-9 +()-]{8,}$" />
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="service">Interested in</label>
+            <select id="service" name="service">
+              <option>Wealth Management</option>
+              <option>Retirement Planning</option>
+              <option>Insurance Advisory</option>
+              <option>Tax & Compliance</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us your goals…"></textarea>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Request Consultation</button>
+          <p class="muted tiny">By submitting, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <h3>Ready to feel calmer about money?</h3>
+        <a href="#contact" class="btn btn--ghost">Talk to an Advisor</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand--footer" href="#top">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--accent-100)"/></svg>
+          <span class="brand-text">SereneFin</span>
+        </a>
+        <p class="muted">© <span id="year"></span> SereneFin Advisors LLP. All rights reserved.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul class="link-list">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Legal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="link-list">
+          <li><a href="#services">Wealth</a></li>
+          <li><a href="#services">Retirement</a></li>
+          <li><a href="#services">Insurance</a></li>
+          <li><a href="#services">Tax</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul class="link-list">
+          <li><a href="mailto:hello@serenefin.com">hello@serenefin.com</a></li>
+          <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+          <li><a href="#">Book a call →</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span class="toast-text">Thanks! We’ll be in touch shortly.</span>
+  </div>
+<!-- Review Modal -->
+<div class="modal" id="reviewModal">
+  <div class="modal-content">
+    <h2>Review Your Answers</h2>
+    <div id="reviewData">
+      <!-- dynamically filled answers -->
+    </div>
+    <div class="modal-actions">
+      <button id="closeReviewBtn" class="primary-btn">Finish Review</button>
+    </div>
+  </div>
+</div>
+<!-- Review Modal -->
+<div class="modal" id="reviewModal">
+  <div class="modal-content">
+    <h2>Review Your Answers</h2>
+    <div id="reviewData">
+      <p><strong>Annual Income:</strong> ₹6,00,000</p>
+      <p><strong>Amount to Invest:</strong> ₹1,20,000</p>
+      <p><strong>Goal:</strong> Retirement Planning</p>
+    </div>
+    <div class="modal-actions">
+      <button id="confirmReviewBtn" class="primary-btn">Confirm & Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Results / Advice Modal -->
+<div class="modal" id="resultsModal">
+  <div class="modal-content">
+    <h2>Your Financial Insights</h2>
+    <canvas id="financeChart" width="400" height="400"></canvas>
+
+    <div id="financeAdvice" class="advice-text"></div>
+
+    <div class="modal-actions">
+      <button id="closeResultsBtn" class="primary-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

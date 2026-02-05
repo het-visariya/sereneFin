@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Finance Advisory Questionnaire — SereneFin</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f8fb; margin: 0; }
+  .container { max-width: 800px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+  h1, h3 { color: #1e3a8a; }
+  .field { margin-bottom: 15px; }
+  input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+  button { cursor: pointer; border-radius: 6px; border: none; }
+  .btn--primary { background: #1e3a8a; color: #fff; padding: 12px; width: 100%; font-size: 16px; }
+  .btn--secondary { background: #ccc; color: #000; padding: 10px 20px; margin-right: 10px; }
+
+  /* Modal base */
+  .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); }
+  .modal-content { background-color: #fff; margin: 10% auto; padding: 25px; border-radius: 12px; width: 90%; max-width: 600px; position: relative; }
+  .modal-content h2 { margin-top: 0; }
+  .modal-actions { text-align: right; margin-top: 20px; }
+
+  /* Advice modal specific */
+  #adviceModal .modal-content { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #fff; text-align: center; }
+  #adviceModal .modal-content p { font-size: 16px; line-height: 1.5; }
+  #adviceModal .modal-actions { justify-content: center; }
+  #adviceModal .btn--primary { background: #fff; color: #1e3a8a; font-weight: bold; }
+
+  /* Toast */
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #1e3a8a; color: #fff; padding: 10px 20px; border-radius: 8px; display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Finance Advisory Questionnaire</h1>
+  <p>Kindly provide accurate details for a tailored financial plan. Takes ~3 min.</p>
+
+  <form id="financeForm" novalidate>
+    <h3>A. Personal & Income Details</h3>
+    <div class="field">
+      <label for="age">Age</label>
+      <input id="age" type="number" min="18" max="100" required>
+    </div>
+    <div class="field">
+      <label for="employmentType">Employment Type</label>
+      <select id="employmentType" required>
+        <option value="">Select</option>
+        <option>Salaried</option>
+        <option>Self-Employed / Business</option>
+        <option>Professional</option>
+        <option>Retired</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="annualIncome">Annual Income (₹)</label>
+      <input id="annualIncome" type="number" placeholder="e.g. 1500000" required>
+    </div>
+    <div class="field">
+      <label for="incomeSources">Income Sources</label>
+      <textarea id="incomeSources" rows="2" placeholder="Salary, Business, Rent, etc." required></textarea>
+    </div>
+
+    <h3>B. Assets, Liabilities & Investments</h3>
+    <div class="field">
+      <label for="investments">Current Investments (₹)</label>
+      <input id="investments" type="number" placeholder="Mutual funds, Stocks, FDs..." required>
+    </div>
+    <div class="field">
+      <label for="assetBreakup">Asset Allocation (%)</label>
+      <textarea id="assetBreakup" rows="2" placeholder="Equity 40%, Debt 30%, Real Estate 20%, Cash 10%" required></textarea>
+    </div>
+    <div class="field">
+      <label for="liabilities">Outstanding Loans / Liabilities (₹)</label>
+      <textarea id="liabilities" rows="2" placeholder="Home Loan ₹25L, Personal Loan ₹5L"></textarea>
+    </div>
+    <div class="field">
+      <label for="emergencyCorpus">Emergency Fund Available</label>
+      <select id="emergencyCorpus" required>
+        <option value="">Select</option>
+        <option>Less than 3 months</option>
+        <option>3–6 months</option>
+        <option>6–12 months</option>
+        <option>More than 12 months</option>
+      </select>
+    </div>
+
+    <h3>C. Tax Planning & Risk Profile</h3>
+    <div class="field">
+      <label for="taxRegime">Current Tax Regime</label>
+      <select id="taxRegime" required>
+        <option value="">Select</option>
+        <option>Old Regime</option>
+        <option>New Regime</option>
+        <option>Not Sure</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="taxDeductions">Tax Deductions / Investments</label>
+      <textarea id="taxDeductions" rows="2" placeholder="80C ELSS ₹1.5L, 80D Mediclaim ₹25k"></textarea>
+    </div>
+    <div class="field">
+      <label for="riskProfile">Risk Tolerance</label>
+      <select id="riskProfile" required>
+        <option value="">Select</option>
+        <option>Conservative</option>
+        <option>Moderate</option>
+        <option>Aggressive</option>
+      </select>
+    </div>
+
+    <h3>D. Financial Goals</h3>
+    <div class="field">
+      <label for="shortTermGoals">Short Term (0–3 yrs)</label>
+      <textarea id="shortTermGoals" rows="2" required></textarea>
+    </div>
+    <div class="field">
+      <label for="mediumTermGoals">Medium Term (3–7 yrs)</label>
+      <textarea id="mediumTermGoals" rows="2"></textarea>
+    </div>
+    <div class="field">
+      <label for="longTermGoals">Long Term (7+ yrs)</label>
+      <textarea id="longTermGoals" rows="2"></textarea>
+    </div>
+
+    <button type="submit" class="btn--primary">Submit Q&A</button>
+  </form>
+</div>
+
+<!-- Review Modal -->
+<div id="reviewModal" class="modal">
+  <div class="modal-content">
+    <h2>Review Your Answers</h2>
+    <div id="reviewData"></div>
+    <div class="modal-actions">
+      <button id="editBtn" class="btn--secondary">Edit</button>
+      <button id="confirmBtn" class="btn--primary">Confirm & Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Advice Modal -->
+<div id="adviceModal" class="modal">
+  <div class="modal-content">
+    <h2>HHHHHH</h2>
+    <p id="adviceText"></p>
+    <div class="modal-actions">
+      <button id="closeAdviceBtn" class="btn--primary">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const form = document.getElementById('financeForm');
+  const reviewModal = document.getElementById('reviewModal');
+  const reviewDataDiv = document.getElementById('reviewData');
+  const editBtn = document.getElementById('editBtn');
+  const confirmBtn = document.getElementById('confirmBtn');
+
+  const adviceModal = document.getElementById('adviceModal');
+  const adviceText = document.getElementById('adviceText');
+  const closeAdviceBtn = document.getElementById('closeAdviceBtn');
+
+  function collectFormJson() {
+    return {
+      age: Number(document.getElementById('age').value) || null,
+      employmentType: document.getElementById('employmentType').value || "",
+      annualIncome: Number(document.getElementById('annualIncome').value) || null,
+      incomeSources: document.getElementById('incomeSources').value || "",
+      investments: Number(document.getElementById('investments').value) || null,
+      assetBreakup: document.getElementById('assetBreakup').value || "",
+      liabilities: document.getElementById('liabilities').value || "",
+      emergencyCorpus: document.getElementById('emergencyCorpus').value || "",
+      taxRegime: document.getElementById('taxRegime').value || "",
+      taxDeductions: document.getElementById('taxDeductions').value || "",
+      riskProfile: document.getElementById('riskProfile').value || "",
+      shortTermGoals: document.getElementById('shortTermGoals').value || "",
+      mediumTermGoals: document.getElementById('mediumTermGoals').value || "",
+      longTermGoals: document.getElementById('longTermGoals').value || ""
+    };
+  }
+
+  async function sendToBackend(data) {
+  try {
+    console.log('[finance] sending payload to backend:', data);
+    const res = await fetch('http://localhost:8081/api/finance/advice', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    // Network / server check
+    if (!res.ok) {
+      const txt = await res.text();
+      console.error('[finance] server returned non-OK:', res.status, txt);
+      alert('Server error: ' + res.status + '. Check console for details.');
+      return;
+    }
+
+    const json = await res.json();
+    console.log('[finance] backend JSON response:', json);
+
+    // Determine advice string from backend fields
+    const adviceKey = 'serenefin_advice_text';
+    const adviceString = json.advice ?? json.adviceText ?? json.result ?? (typeof json === 'string' ? json : '');
+
+    // helper for fallback display
+    function escapeHtml(s) {
+      if (s === null || s === undefined) return '';
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    try {
+      // ------------- IMPORTANT: setItem BEFORE navigation -------------
+      console.log('[finance] saving advice to sessionStorage key=', adviceKey);
+      sessionStorage.setItem(adviceKey, adviceString);
+      console.log('[finance] read back from sessionStorage:', sessionStorage.getItem(adviceKey));
+
+      // optional: clear form now that advice is stored
+      form.reset();
+
+      // navigate to advice.html in the same tab
+      console.log('[finance] navigating to advice.html');
+      window.location.href = 'advice.html';
+    } catch (err) {
+      console.error('[finance] Could not store advice in sessionStorage', err);
+      // fallback: open the advice in a new tab (data URL)
+      const w = window.open();
+      w.document.write('<pre>' + (adviceString ? escapeHtml(adviceString) : 'No advice') + '</pre>');
+    }
+
+  } catch (err) {
+    console.error('[finance] network/other error sending to backend:', err);
+    alert('Error submitting form. Check console for details.');
+  }
+}
+
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = collectFormJson();
+    reviewDataDiv.innerHTML = Object.entries(data)
+      .map(([k,v]) => `<p><strong>${k}:</strong> ${v || 'N/A'}</p>`).join('');
+    reviewModal.style.display = 'block';
+  });
+
+  editBtn.addEventListener('click', () => reviewModal.style.display = 'none');
+  confirmBtn.addEventListener('click', () => {
+    reviewModal.style.display = 'none';
+    sendToBackend(collectFormJson());
+  });
+
+  closeAdviceBtn.addEventListener('click', () => adviceModal.style.display = 'none');
+  window.addEventListener('click', e => {
+    if (e.target === reviewModal) reviewModal.style.display = 'none';
+    if (e.target === adviceModal) adviceModal.style.display = 'none';
+  });
+})();
+</script>
+</body>
+</html>
